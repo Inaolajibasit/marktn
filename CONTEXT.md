@@ -1,6 +1,11 @@
 # Codebase context
 
-Last updated: 2026-10-19
+Last updated: 2026-10-29
+
+### 2026-10-29 - Meta Pixel page-view tracking
+
+- Added components/MetaPixel.tsx and mounted it in app/layout.tsx with the supplied public pixel ID 1107221468799436. Loads Meta asynchronously, tracks initial and client-side pathname/query visits without consecutive duplicate events, and retains the noscript image fallback.
+- Verification: TypeScript, targeted ESLint and git diff --check passed. Production build remained at the compilation stage without further output and was not verified complete. No browser or live Meta event verification, deployment, conversion events or consent UI was performed.
 
 ## Maintenance
 
@@ -84,6 +89,8 @@ The content setup is hybrid:
 - Inline outbound arrows in case-study media headlines, footer links and the journal share button use the shared Arrow SVG with the inline-arrow class, rather than a Unicode glyph that iOS can display as an emoji.
 
 ## Integrations and environment
+
+Meta Pixel ID `1107221468799436` is installed globally through `components/MetaPixel.tsx` in `app/layout.tsx`, alongside optional GA4. The Meta library initializes after hydration; a single initial PageView and subsequent pathname/query navigation PageViews are sent, with consecutive duplicate URLs suppressed. A noscript image supports JavaScript-disabled visits. This includes Studio routes. No conversion events or consent gating were added.
 
 Variable names are listed in .env.example:
 

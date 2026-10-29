@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { instrument, inter } from "@/lib/fonts";
 import { SiteShell } from "@/components/SiteShell";
 import { Analytics } from "@/components/Analytics";
+import { MetaPixel } from "@/components/MetaPixel";
 import "./globals.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.marktnpr.com";
@@ -58,6 +59,7 @@ export default function RootLayout({
     <html lang="en" className={`${instrument.variable} ${inter.variable}`}>
       <body>
         <Analytics />
+        <MetaPixel />
         {/* Skip link — first focusable element, required for keyboard users */}
         <a
           href="#main-content"
