@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { submitContactForm, type ContactState } from "@/app/contact/actions";
 import { services } from "@/lib/content";
 import { Arrow } from "./BrandUI";
@@ -13,6 +14,7 @@ export function ContactForm({
   initialService?: string;
 }) {
   const id = useId();
+  const router = useRouter();
   const [state, setState] = useState<ContactState>(initialState);
   const [pending, setPending] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -36,7 +38,9 @@ export function ContactForm({
     try {
       const result = await submitContactForm(state, data);
       setState(result);
-      if (result.status === "success") formRef.current?.reset();
+      if (result.status === "success") {
+        router.push("/contact/thank-you");
+      }
     } catch {
       setState({
         status: "error",

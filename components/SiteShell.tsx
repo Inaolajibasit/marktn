@@ -9,7 +9,7 @@ import { RevealProvider } from "./Reveal";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (pathname.startsWith("/studio"))
+  if (pathname.startsWith("/studio") || pathname.startsWith("/contact/thank-you"))
     return <main id="main-content">{children}</main>;
   return (
     <SmoothScrollProvider>
