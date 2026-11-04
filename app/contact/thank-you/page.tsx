@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Arrow } from "@/components/BrandUI";
@@ -15,10 +16,13 @@ export default function ThankYouPage() {
           className="thank-you-visual"
         >
           <div className="asterisk-wrap">
-            <img
+            <Image
               src="/images/hero/ASTERISK-FULLCOLOR.svg"
               alt="MARKTN Asterisk"
+              width={60}
+              height={60}
               className="thank-you-asterisk"
+              priority
             />
           </div>
         </motion.div>
@@ -30,10 +34,10 @@ export default function ThankYouPage() {
           className="thank-you-text"
         >
           <p className="eyebrow">Message Received</p>
-          <h1>Beyond the brief, <br /><span className="accent-text">we're on it.</span></h1>
+          <h1>Beyond the brief, <br /><span className="accent-text">we&apos;re on it.</span></h1>
           <p>
             Thank you for reaching out. Our team is reviewing your enquiry,
-            and we'll be in touch shortly to explore the possibilities together.
+            and we&apos;ll be in touch shortly to explore the possibilities together.
           </p>
 
           <Link href="/" className="button-link">
