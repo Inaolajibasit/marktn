@@ -39,7 +39,7 @@ export default async function BlogPage() {
           <>
             <p className="eyebrow">In focus</p>
             <PostCard post={featured} large />
-            <BlogIndex posts={recent} categories={categories} />
+            {recent.length > 0 && <BlogIndex posts={recent} categories={categories} />}
           </>
         ) : (
           <div className="filter-empty">
