@@ -3,9 +3,9 @@ import { instrument, inter } from "@/lib/fonts";
 import { SiteShell } from "@/components/SiteShell";
 import { Analytics } from "@/components/Analytics";
 import { MetaPixel } from "@/components/MetaPixel";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.marktnpr.com";
 const SITE_TITLE = "MARKTN — Beyond the brief.";
 const SITE_DESCRIPTION =
   "MARKTN is a next generation marketing and public relations company, founded in 2026 to connect African and global brands with Nigeria and the broader African market.";

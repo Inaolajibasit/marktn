@@ -18,6 +18,7 @@ Run npm install, then npm run dev. Production checks are npm run typecheck, npm 
 - Sanity manages journal posts, authors, categories, tags and Portable Text at /studio.
 - public/images/hero contains the supplied official logos, favicon, glossy artwork and campaign visuals.
 - public/images/work/femmenature contains the supplied Femme Nature campaign photos; other legacy stock work/founder assets remain unused. About uses the approved owner portrait, and legacy project pages use supplied brand artwork.
+- Flawless Finish for Rubellite Cosmetics is documented in FLAWLESS_FINISH.md from the supplied campaign plan. It and Femme Nature are the two public projects; four older projects remain archived in source. public/images/work/flawlessFinish contains the original photographs and optimized WebP copies used by the site. Planned campaign scope is distinguished from performance results.
 - app holds routes and metadata; components contains shared sections and controls.
 
 ## Integrations

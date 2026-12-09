@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 import { campaigns, services } from "@/lib/content";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { postsQuery } from "@/sanity/lib/queries";
@@ -7,7 +8,7 @@ import type { PostCard } from "@/sanity/lib/types";
 const staticRoutes = ["", "/about", "/services", "/work", "/press", "/contact", "/blog"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = "https://www.marktnpr.com";
+  const base = SITE_URL;
 
   const staticEntries = staticRoutes.map((route) => ({
     url: `${base}${route}`,

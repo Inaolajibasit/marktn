@@ -53,14 +53,9 @@ export function Hero() {
             <div className="hero-feature-image">
               <Image
                 key={campaign.slug}
-                src={
-                  [
-                    "/images/hero/hero.png",
-                    "/images/hero/hero1.png",
-                    "/images/hero/hero2.png",
-                  ][active]
-                }
-                alt={"MARKTN brand artwork for " + campaign.client}
+                src={campaign.heroImage}
+                style={{ objectPosition: campaign.imagePosition }}
+                alt={campaign.client + " campaign"}
                 fill
                 sizes="(max-width: 600px) 90vw, (max-width: 1000px) 42vw, 360px"
                 priority={active === 0}
@@ -74,12 +69,12 @@ export function Hero() {
             <div className="hero-feature-caption">
               <div>
                 <span>Selected project / 0{active + 1}</span>
-                <h2>{campaign.client}</h2>
+                <h2>{campaign.title ?? campaign.client}</h2>
               </div>
               <Arrow />
             </div>
           </Link>
-          <div className="hero-feature-controls">
+          {featuredCampaigns.length > 1 && <div className="hero-feature-controls">
             <span aria-live="polite">
               0{active + 1} / 0{featuredCampaigns.length}
             </span>
@@ -102,7 +97,7 @@ export function Hero() {
             >
               <Arrow direction="right" />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
       <div className="hero-signature">

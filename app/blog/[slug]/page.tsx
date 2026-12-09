@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { ButtonLink, SectionHeading } from "@/components/BrandUI";
 import { notFound } from "next/navigation";
@@ -11,7 +12,6 @@ import { postQuery, postSlugsQuery } from "@/sanity/lib/queries";
 import type { Post, PostCard as RelatedPost } from "@/sanity/lib/types";
 import { urlFor } from "@/sanity/lib/image";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "https://marktnpr.com";
 export async function generateStaticParams() {
   return sanityFetch<{ slug: string }[]>({ query: postSlugsQuery });
 }
@@ -75,7 +75,7 @@ export default async function ArticlePage({
     datePublished: post.publishedAt,
     description: post.excerpt,
     author: { "@type": "Person", name: post.author?.name || "MARKTN" },
-    mainEntityOfPage: site + "/blog/" + slug,
+    mainEntityOfPage: SITE_URL + "/blog/" + slug,
   };
   return (
     <>

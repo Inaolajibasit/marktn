@@ -4,6 +4,8 @@
 export type Campaign = {
   slug: string;
   client: string;
+  title?: string;
+  clientUrl?: string;
   year: string;
   category:
     | "Luxury"
@@ -41,7 +43,83 @@ export type Campaign = {
 // Femme Nature: femmenature.md, client-confirmed MARKTN involvement, and linked coverage.
 // Campaign metrics and Instagram feature attribution were supplied by the client.
 // Reach/social reach and mentions/social mentions are shared totals, not additive.
-export const campaigns: Campaign[] = [
+const allCampaigns: Campaign[] = [
+  {
+    slug: "flawless-finish",
+    client: "Rubellite Cosmetics",
+    title: "Flawless Finish",
+    clientUrl: "https://www.instagram.com/rubellitecosmetics/",
+    year: "2026",
+    category: "Beauty",
+    stat: "Fun makeup, flawless finish",
+    description:
+      "A baking-inspired beauty campaign for Rubellite Cosmetics, connecting creator storytelling, product discovery and community education.",
+    heroImage: "/images/work/flawlessFinish/flawless-finish-01.webp",
+    imagePosition: "center 45%",
+    gallery: [
+      "/images/work/flawlessFinish/flawless-finish-02.webp",
+      "/images/work/flawlessFinish/flawless-finish-03.webp",
+      "/images/work/flawlessFinish/flawless-finish-04.webp",
+      "/images/work/flawlessFinish/flawless-finish-05.webp",
+      "/images/work/flawlessFinish/flawless-finish-06.webp",
+      "/images/work/flawlessFinish/flawless-finish-07.webp",
+      "/images/work/flawlessFinish/flawless-finish-08.webp",
+      "/images/work/flawlessFinish/flawless-finish-09.webp",
+    ],
+    overview:
+      "Flawless Finish brings Rubellite Cosmetics into a playful beauty kitchen, where makeup is treated like something freshly baked and finished to perfection. MARKTN's campaign plan connects that visual idea to a phased product launch, creator-led tips and founder-led conversations.",
+    challenge:
+      "The launch needed a clear story that could build curiosity before the full product-box reveal and give audiences reasons to keep watching afterwards. The brief called for a cohesive approach across teasers, creator videos, product imagery and practical education.",
+    insight:
+      "A flawless makeup finish and a perfectly iced cake share a familiar sense of craft and satisfaction. The baking concept gives product demonstrations a playful setting, while individual creators and the founder make room for tips, personality and direct community questions.",
+    strategy:
+      "The plan builds anticipation in stages: tease the products, introduce the Faces of Flawless Finish, then let the founder reveal the complete box. Seeding, official product imagery and post-launch education extend the story across discovery, credibility and product use.",
+    executionHeading: "Inside the Flawless Finish kitchen",
+    execution:
+      "The October 24, 2026 campaign plan proposes a November rollout built around one baking-inspired set, with cakes, icing tools and product boxes tying the content together. Its planned sequence connects creator personality with a founder reveal and useful beauty education.",
+    executionSteps: [
+      {
+        title: "Start with a little curiosity",
+        copy: "Open with a teaser announcement and an AI-generated box-and-product video. The plan sets November 2 as the start of the rollout, building interest before revealing the full box.",
+      },
+      {
+        title: "Introduce the Faces of Flawless Finish",
+        copy: "Select five creators from a six-person shortlist. Each would share her own tips directly to camera, showing products without revealing the box, with separate videos designed for cross-posting across Instagram, TikTok and other platforms.",
+      },
+      {
+        title: "Give the founder the reveal",
+        copy: "After the creator introductions, the founder would walk the audience through the complete box. A shared baking set keeps the series visually connected, leading into the official product photographs and videos around the proposed November 20 launch.",
+      },
+      {
+        title: "Keep discovery going",
+        copy: "The seeding plan allocates products to five UGC creators, five beauty influencers and ten makeup artists. Post-launch, five MUAs would work with models on educational content, supported by five founder-led videos answering community questions.",
+      },
+    ],
+    resultsHeading: "The planned campaign scope",
+    resultsSummary:
+      "These figures describe the campaign plan, not measured results or confirmed deliveries. The source proposes a November 2 rollout and November 20 launch, with possible extension. Reach, engagement, sales and final delivery totals were not supplied.",
+    results: [
+      { label: "Planned campaign faces", value: "5" },
+      { label: "Planned seeding recipients", value: "20" },
+      { label: "Planned post-launch MUAs", value: "5" },
+      { label: "Planned founder Q&A videos", value: "5" },
+    ],
+    pressCoverage: [],
+    socialCoverage: [
+      { label: "Rubellite campaign post 01", url: "https://www.instagram.com/reel/DffgHliILm_/?lqvp=ZmVrZG41MDRvYmts" },
+      { label: "Rubellite campaign post 02", url: "https://www.instagram.com/reel/DfkZu2KzEWe/?evlk=MWxnMWx1dW1oMGJidg==" },
+      { label: "Rubellite campaign post 03", url: "https://www.instagram.com/reel/Dfm-EsxzArH/?cnvx=dTd5djFudWF2MnBq" },
+      { label: "Rubellite campaign post 04", url: "https://www.instagram.com/reel/DfsLUPaooe5/?dmpr=ejU1YWtxanNrMzBm" },
+      { label: "Rubellite campaign post 05", url: "https://www.instagram.com/reel/DfuhjsTIhmV/?evlk=Nno5MjYxa3ByazJ4" },
+      { label: "Rubellite campaign post 06", url: "https://www.instagram.com/reel/Df0DvO4oAMB/?gwpx=Y3l4NW53NTZ4eHA3" },
+      { label: "Rubellite campaign post 07", url: "https://www.instagram.com/p/Df2dnDviEv_/?hvrq=MWFqaXJ6cm1vem1oZA==" },
+      { label: "Rubellite campaign post 08", url: "https://www.instagram.com/reel/Df5DB4moECs/?jplx=Ym45eWR5cWtkbzZ4" },
+      { label: "Rubellite campaign post 09", url: "https://www.instagram.com/reel/Df7kT57zf7j/?bqrl=MWQ3cmc2ZmJlbTlhbg==" },
+      { label: "Rubellite campaign post 10", url: "https://www.instagram.com/reel/Df9f9oATH4Y/?evlk=MTgwbmd4cTh4cm5hdg==" },
+      { label: "Rubellite campaign post 11", url: "https://www.instagram.com/reel/DgASdPbTgib/?jplx=MTRtcmNlbnZ6djlhYw==" },
+    ],
+    featured: true,
+  },
   {
     slug: "femme-nature",
     client: "Femme Nature",
@@ -325,13 +403,18 @@ export const campaigns: Campaign[] = [
   },
 ];
 
-export const featuredCampaigns = campaigns.filter((c) => c.featured);
+// Keep archived project content available for restoration, but off public routes.
+export const campaigns = allCampaigns.filter((c) =>
+  ["flawless-finish", "femme-nature"].includes(c.slug),
+);
+export const featuredCampaigns = campaigns;
 
 export function getCampaignBySlug(slug: string) {
   return campaigns.find((c) => c.slug === slug) ?? null;
 }
 
 export function getNextCampaign(slug: string) {
+  if (campaigns.length < 2) return null;
   const i = campaigns.findIndex((c) => c.slug === slug);
   return campaigns[(i + 1) % campaigns.length];
 }
@@ -743,13 +826,7 @@ export const values = [
   },
 ];
 
-export const CATEGORIES = [
+export const CATEGORIES: readonly ("All" | Campaign["category"])[] = [
   "All",
-  "Fashion",
-  "Luxury",
-  "Beauty",
-  "Entertainment",
-  "Launches",
-  "Events",
-  "PR",
-] as const;
+  ...Array.from(new Set(campaigns.map((campaign) => campaign.category))),
+];

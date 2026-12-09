@@ -41,7 +41,7 @@ export function ProjectCard({
       <div className="project-caption">
         <div>
           <h3>
-            <Link href={"/work/" + campaign.slug}>{campaign.client}</Link>
+            <Link href={"/work/" + campaign.slug}>{campaign.title ?? campaign.client}</Link>
           </h3>
           <p>{campaign.description}</p>
         </div>

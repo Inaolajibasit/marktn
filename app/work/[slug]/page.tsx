@@ -36,7 +36,7 @@ export async function generateMetadata({
   const campaign = getCampaignBySlug(slug);
   if (!campaign) return {};
   return {
-    title: campaign.client + " — Case study",
+    title: (campaign.title ?? campaign.client) + " — Case study",
     description: campaign.overview,
     alternates: { canonical: "/work/" + slug },
     openGraph: { images: [{ url: campaign.heroImage }] },
@@ -55,9 +55,16 @@ export default async function CaseStudyPage({
     <article>
       <PageIntro
         eyebrow={campaign.category + " / " + campaign.year}
-        title={campaign.client}
+        title={campaign.title ?? campaign.client}
         description={campaign.description}
       />
+      {campaign.clientUrl && (
+        <div className="page-section pt-0">
+          <a href={campaign.clientUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            {campaign.client} <Arrow className="inline-arrow" />
+          </a>
+        </div>
+      )}
       <div className="case-study-cover">
         <Image
           src={campaign.heroImage}
@@ -174,13 +181,13 @@ export default async function CaseStudyPage({
           </ul>
         </section>
       )}
-      <Link href={"/work/" + next.slug} className="next-project">
+      {next && <Link href={"/work/" + next.slug} className="next-project">
         <div>
           <p className="eyebrow">The next angle</p>
-          <h2>{next.client}</h2>
+          <h2>{next.title ?? next.client}</h2>
         </div>
         <Arrow />
-      </Link>
+      </Link>}
     </article>
   );
 }

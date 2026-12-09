@@ -1,6 +1,6 @@
 # Codebase context
 
-Last updated: 2026-10-29
+Last updated: 2026-12-09
 
 ### 2026-10-29 - Meta Pixel page-view tracking
 
@@ -51,12 +51,13 @@ MARKTN is a public marketing and portfolio website for a marketing and public re
 | /about | Company story, owner profile and portrait, four roles, purpose, mission and vision, approach, five values, target clients, identity and contact |
 | /services | Shared service overview component |
 | /services/[slug] | Five deck-based service detail pages with audience, deliverables, FAQs, and enquiry link |
-| /work | Client-side category filtering over five local campaigns, including Fashion / Femme Nature |
-| /work/[slug] | Static case studies with galleries, challenge, insight, strategy, execution, results, press coverage, and next campaign |
+| /work | Flawless Finish (Rubellite Cosmetics) and Femme Nature; filters derive from public campaigns (All / Beauty / Fashion) |
+| /work/[slug] | Flawless Finish and Femme Nature case studies; archived campaign slugs return 404 |
 | /press | Shared list of press mentions |
 | /blog | Sanity articles, featured article, category filters, and client-side load more in batches of six |
 | /blog/[slug] | Rich article content, author bio, conditional table of contents, related articles, CTA, reading progress, and sharing |
 | /contact | Server-action enquiry form with inline validation and submission status |
+| /contact/thank-you | Standalone animated confirmation page reached after a successful enquiry; public navigation/footer are omitted |
 | /studio/[[...tool]] | Embedded Sanity Studio |
 | /api/newsletter | POST validates email and creates a Resend contact |
 | /api/revalidate | POST checks a bearer secret and invalidates the sanity-content cache tag |
@@ -68,7 +69,7 @@ MARKTN is a public marketing and portfolio website for a marketing and public re
 
 The content setup is hybrid:
 
-1. Agency content is imported from lib/content.ts. It includes five campaigns (four inherited entries and the sourced Femme Nature project), five deck-based services, press mentions, brand partners, testimonials, legacy impact statistics, company information, four company roles, and five values. Legacy projects use supplied MARKTN identity artwork through next/image; Femme Nature uses a supplied work11.jpg cover and six gallery photographs from public/images/work/femmenature. Existing campaign and press claims remain inherited. The unsupported founder biography/timeline was replaced by a sourced owner profile using MARKTN-Portfolio.pptx; the active company story retains the company deck’s 2026 founding date. The homepage impact receipt uses the original impactStats at the user’s request: ₦18.8M+ PR value, 10.9M+ impressions, 40+ campaigns, 30K+ community reached, and four countries. These inherited metrics are not substantiated by the company deck.
+1. Agency content is imported from lib/content.ts. It retains six campaigns in private allCampaigns, exporting Flawless Finish and Femme Nature through campaigns and featuredCampaigns. The other four entries remain archived and excluded from public cards, slug lookup/static generation and sitemap. Optional title and clientUrl separate campaign names from client identity and link to a client profile. Flawless Finish uses nine optimized WebPs (one cover, eight gallery images) from the supplied originals under public/images/work/flawlessFinish. FLAWLESS_FINISH.md records the full 12-page campaign plan, references, supplied posts and source limitations; planned counts are labelled as scope, not achieved results. Femme Nature retains its cover and six-photo gallery. Static content also includes five services, press, partners, testimonials, company information, roles, values and inherited aggregate metrics. Hiding projects does not change company-wide metrics, press mentions or the owner's career credits.
 2. Blog content is fetched from Sanity on the server. Schemas cover posts, authors, categories, tags, and blockContent. Rich blocks include images, galleries, quotes, statistics, CTAs, and video links.
 3. sanity/lib/fetch.ts applies a 60-second revalidation interval and the sanity-content tag. The client uses the Sanity CDN. HomeBlog requests the three latest eligible posts and shows a neutral empty state if unavailable. The journal index distinguishes fetch failures from an empty collection.
 4. Work and service slugs are generated from static content. Blog slugs are generated from Sanity.
@@ -78,7 +79,7 @@ The content setup is hybrid:
 
 - Complete redesign follows the Knack Marketing Framer reference for cream editorial sections, rounded project cards, receipt-style statistics, sticky coloured service panels, process/engagement cards, dark testimonials, contact form and oversized footer branding.
 - The homepage hero uses components/patternWaves.tsx (OGL/WebGL) as a decorative yellow pond-wave line background over the existing gradient, with pointer interaction disabled and built-in reduced-motion support. The gradient remains visible before canvas initialization.
-- The homepage hero follows the supplied Atlas Studio screenshot: black/burgundy grain background, compact navigation, left introduction and split CTA, right featured-project carousel, and an oversized official MARKTN wordmark.
+- The homepage hero follows the supplied Atlas Studio screenshot: black/burgundy grain background, compact navigation, left introduction and split CTA, right featured-project carousel, and an oversized official MARKTN wordmark. It shows Flawless Finish first and Femme Nature second, using campaign covers and their focal positions. Carousel controls and case-study next-project navigation appear with two public campaigns.
 - Instrument Sans headlines and Inter body text; burgundy #8D1212, yellow #FFC904, blue #59D5FF, cool white #F5F7FA, black and white. Light surfaces use #E9EDF3 and borders #D8DFE8, synchronized between CSS variables and Tailwind colours. The hero signature uses public/images/hero/BeyoundTheBrief.svg at its native 405:111 aspect ratio; the footer uses public/images/hero/LOGO-WHITE.svg at 399:167, and other shared logos use supplied PNGs without distortion or recolouring. Favicon uses the supplied K/asterisk mark.
 - SiteShell provides public navigation, main, footer, smooth scrolling and RevealProvider. Studio gets a separate main without marketing chrome. CursorAperture remains unused; native cursors are used.
 - Lenis still integrates with the GSAP ticker; reduced-motion users receive native scrolling. RevealProvider uses IntersectionObserver and the Web Animations API, without mutating React-owned class/style attributes. A MutationObserver registers streamed and newly inserted reveal targets; animations and observers are cleaned up on navigation, unmount or a switch to reduced motion. Content remains visible without JavaScript or with reduced motion.
@@ -100,7 +101,7 @@ Variable names are listed in .env.example:
 - SANITY_API_READ_TOKEN: documented variable, but not connected to the current Sanity client.
 - SANITY_REVALIDATE_SECRET: bearer secret for cache invalidation.
 - NEXT_PUBLIC_GA_MEASUREMENT_ID: optional Google Analytics 4 scripts.
-- NEXT_PUBLIC_SITE_URL: used by Studio preview, RSS, and some blog URLs. Root metadata uses this variable with the production-domain fallback; sitemap still uses the production domain.
+- NEXT_PUBLIC_SITE_URL: shared public origin for metadata, organization/article structured data, sitemap, robots and RSS through lib/site.ts; defaults to https://www.marktn.com. The helper normalizes configured URLs to their origin and maps retired marktnpr.com/www.marktnpr.com settings to https://www.marktn.com. Studio preview independently uses this variable with a localhost fallback.
 
 Sanity images are allowed through next.config.mjs. Organization and article structured data, Open Graph metadata, canonical URLs, sitemap, robots, and RSS are implemented. The live marktn.com/www.marktn.com site is Vercel project marktn (prj_i4bceutjHxWbMvHn4qb76Z5BzKnC) in inaolajibasits-projects, linked to Inaolajibasit/marktn on main. Production RESEND_API_KEY and CONTACT_FROM_EMAIL were configured on 2026-10-18; the API key is encrypted and its value is never recorded here. Deployment dpl_AJ3YaB5vJWPjtk4yYfm3MVsu3HqZ is READY and aliased to the live domains, rebuilding the same commit 55206b8.
 
@@ -131,6 +132,8 @@ MARKTN-Portfolio.pptx (15 slides, portfolio labelled 2025–2026) was fully text
 - Resolved contact DNS and production-key blockers: marktn.com and all four DNS records are verified in Resend. The deployed site's exact missing-key fallback was traced to absent Vercel production settings. After the user completed Vercel sign-in, RESEND_API_KEY (encrypted) and CONTACT_FROM_EMAIL were set for Production, and the existing production commit was rebuilt successfully and promoted to marktn.com/www.marktn.com on 2026-10-18. Sender and recipient are Info@marktn.com, with visitor Reply-To preserved. The user explicitly approved one real test enquiry; the live form returned success, reset its fields, and Resend confirmed delivered status for that exact message. CONTACT_EMAIL_SETUP.md retains the verified setup and troubleshooting instructions. Inbox-folder placement was not inspected.
 - Femme Nature describes MARKTN's casting, community storytelling and PR approach following the user's confirmation of its involvement. Public sources support 50+ casting entries and coverage in Pulse Nigeria, Marie Claire Nigeria, Deeds Magazine and Grix Magazine. On 2026-10-19 the client revised campaign figures to 5M social media reach, 500K+ social media interactions, 500K likes and 10M PR value, displayed as ₦10M consistently with existing PR values. The final Likes - 500k instruction was used in preference to the preceding 100K+ likes line. The earlier client totals of 46 social mentions, 35 positive mentions and zero negative mentions remain unchanged. Identical reach/mention totals are displayed once each, not added together. Figures are client-supplied and not independently audited; the other 11 mentions have no supplied sentiment classification. Separate comment/share totals, PR valuation methodology and reporting period remain unspecified. All five Instagram media account names and titles are user-supplied and displayed separately from the three campaign posts.
 - Sanity Studio preview references /api/draft-mode/enable, but that route remains absent.
+- Resolved domain inconsistency in source: metadata, structured data, sitemap, robots and RSS share lib/site.ts with the current www.marktn.com default, and .env.example uses the current domain. Deployment and live SEO outputs have not been verified after this fix.
+- The November 4 contact update redirects successful submissions to /contact/thank-you rather than resetting the form in place. Meta Pixel still tracks PageView only; there is no explicit Lead conversion event. The thank-you page has no route-specific noindex metadata and its motion does not explicitly honor reduced-motion preferences.
 - Blog detail, slug and related-post queries do not consistently exclude future-dated posts.
 - Existing testimonials are explicitly placeholder quotes awaiting approved attribution. Campaign metrics and press claims remain inherited content, not independently verified facts; the company deck does not substantiate these. Owner biography and selected career credits now come from the supplied MARKTN-Portfolio.pptx; these are personal career credits, not claims that MARKTN delivered all the work.
 - Legacy work images repeat stock photography, and the legacy founder image is a fashion advertisement. These remain on disk but are unused. The About owner profile now uses the user-supplied public/images/founder/onyeka-nwonah-portrait.png portrait; genuine photography is still needed for the legacy projects. Femme Nature now uses the supplied campaign photos.
@@ -145,6 +148,27 @@ Production build, ESLint and TypeScript checks passed during the redesign. Autom
 Local reference screenshots and browser verification scripts/results are under ignored tmp/redesign. Temporary Playwright dependencies live under ignored tmp/browser-check; project dependencies were unchanged.
 
 ## Change log
+
+### 2026-12-09 - Rubellite Cosmetics / Flawless Finish
+
+- Added FLAWLESS_FINISH.md after extracting and visually reviewing all 12 pages of Flawless Finish Campaign.pdf, including linked references, shortlist, dates, seeding table, next steps and all eleven user-supplied campaign posts. The source is a plan dated October 24, 2026; no achieved performance metrics or final creator selections are claimed. Instagram profile/representative-post retrieval did not expose readable content, so post labels remain neutral.
+- Added /work/flawless-finish through lib/content.ts, with Beauty category, title/client separation, brand profile, planned scope and eleven post links. Generated nine 2000px-max quality-85 WebPs totalling 1,942,104 bytes while preserving all supplied JPGs. components/FeaturedWork.tsx, components/Hero.tsx and app/work/[slug]/page.tsx support campaign titles; the case study links the client profile. app/work/layout.tsx describes both public projects. Femme Nature remains public; four legacy projects remain archived. Shared sitemap/static generation includes the new entry automatically.
+- Verification: full TypeScript (incremental output disabled), full ESLint, isolated campaign/link/asset/scope assertions and git diff --check passed. Local sitemap returned 200, included both public campaigns and excluded archived Dior. Headless Chrome checks passed at 1440x1000 and 375x812: case study 200, correct title/canonical, all nine photos decoded, eleven post rows, client link, planned-scope labels, working Beauty/Fashion filters and two-item carousel, archived Dior 404, no horizontal overflow or page errors. Desktop full-page and mobile screenshots were visually reviewed. Connected browser was unavailable; existing local headless tooling was used instead. QA script/results/screenshots are under ignored tmp/pdfs/flawless-finish. An initial QA assertion compared rendered uppercase text with mixed-case source; changed it to compare textContent, with no application fix required. Production build and deployment were not run.
+
+### 2026-12-09 - Show only Femme Nature
+
+- lib/content.ts now exports only Femme Nature for public campaign consumers while retaining the four other entries privately. Category filters derive from visible campaigns. components/Hero.tsx uses the actual campaign cover and omits carousel controls for one item; app/work/[slug]/page.tsx omits next-project navigation when no other campaign exists. app/work/layout.tsx has matching description and canonical metadata. Shared consumers automatically exclude archived entries from cards, sitemap and static route generation; slug lookup returns null so old URLs reach notFound.
+- Verification: isolated campaign visibility assertions, TypeScript (incremental output disabled), full ESLint and git diff --check passed. No production build, browser check or deployment was performed. Existing SEO changes and untracked Flawless Finish assets were preserved.
+
+### 2026-12-09 - Fix public SEO domain
+
+- Added lib/site.ts and connected app/layout.tsx, app/sitemap.ts, app/robots.ts, app/rss.xml/route.ts and app/blog/[slug]/page.tsx to one public origin. Updated .env.example to https://www.marktn.com. Retired-domain environment values resolve to the current domain; custom origins remain supported and trailing slashes/paths are normalized. No secrets, hosting settings or DNS were changed.
+- Verification: TypeScript (with incremental output disabled), full ESLint, six isolated URL assertions and git diff --check passed. Confirmed remaining retired-domain strings in app/lib are only the intentional compatibility list. Production build and live deployment/browser checks were not rerun; the prior review's incomplete build remains a verification limitation.
+
+### 2026-12-09 - Repository state review
+
+- Reviewed current routes, content ownership, integration handlers, configuration and recent commits through 3398be7 on main. Updated CONTEXT.md with the November thank-you flow and confirmed domain inconsistencies. No application source or integration settings were changed; the existing untracked .claude/ directory was left untouched.
+- Verification: npm run typecheck, npm run lint and all seven isolated contact regression tests passed. git diff --check passed. Production build remained at compilation without further output and was stopped; no build success is claimed. No browser review, live deployment check, email submission, newsletter subscription or analytics event verification was performed.
 
 ### 2026-10-13
 
