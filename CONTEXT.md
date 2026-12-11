@@ -1,6 +1,6 @@
 # Codebase context
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ### 2026-10-29 - Meta Pixel page-view tracking
 
@@ -47,12 +47,12 @@ MARKTN is a public marketing and portfolio website for a marketing and public re
 
 | Route | Behavior |
 | --- | --- |
-| / | Atlas-inspired hero, partner strip, project grid, impact receipt, stacked services, Who We Are, client audiences, testimonials, company story, journal and contact |
+| / | Atlas-inspired hero, project grid, impact receipt, stacked services, Who We Are, client audiences, testimonials, company story, journal and contact |
 | /about | Company story, owner profile and portrait, four roles, purpose, mission and vision, approach, five values, target clients, identity and contact |
 | /services | Shared service overview component |
 | /services/[slug] | Five deck-based service detail pages with audience, deliverables, FAQs, and enquiry link |
-| /work | Flawless Finish (Rubellite Cosmetics) and Femme Nature; filters derive from public campaigns (All / Beauty / Fashion) |
-| /work/[slug] | Flawless Finish and Femme Nature case studies; archived campaign slugs return 404 |
+| /work | Femme Nature only; filters derive from public campaigns (All / Fashion) |
+| /work/[slug] | Femme Nature case study; archived campaign slugs, including Flawless Finish, return 404 |
 | /press | Shared list of press mentions |
 | /blog | Sanity articles, featured article, category filters, and client-side load more in batches of six |
 | /blog/[slug] | Rich article content, author bio, conditional table of contents, related articles, CTA, reading progress, and sharing |
@@ -69,7 +69,7 @@ MARKTN is a public marketing and portfolio website for a marketing and public re
 
 The content setup is hybrid:
 
-1. Agency content is imported from lib/content.ts. It retains six campaigns in private allCampaigns, exporting Flawless Finish and Femme Nature through campaigns and featuredCampaigns. The other four entries remain archived and excluded from public cards, slug lookup/static generation and sitemap. Optional title and clientUrl separate campaign names from client identity and link to a client profile. Flawless Finish uses nine optimized WebPs (one cover, eight gallery images) from the supplied originals under public/images/work/flawlessFinish. FLAWLESS_FINISH.md records the full 12-page campaign plan, references, supplied posts and source limitations; planned counts are labelled as scope, not achieved results. Femme Nature retains its cover and six-photo gallery. Static content also includes five services, press, partners, testimonials, company information, roles, values and inherited aggregate metrics. Hiding projects does not change company-wide metrics, press mentions or the owner's career credits.
+1. Agency content is imported from lib/content.ts. It retains six campaigns in private allCampaigns, exporting only Femme Nature through campaigns and featuredCampaigns. The other five entries, including Flawless Finish, remain archived and excluded from public cards, slug lookup/static generation and sitemap. Optional title and clientUrl separate campaign names from client identity and link to a client profile. Flawless Finish uses nine optimized WebPs (one cover, eight gallery images) from the supplied originals under public/images/work/flawlessFinish. FLAWLESS_FINISH.md records the full 12-page campaign plan, references, supplied posts and source limitations; planned counts are labelled as scope, not achieved results. Femme Nature retains its cover and six-photo gallery. Static content also includes five services, press, partners, testimonials, company information, roles, values and inherited aggregate metrics. Hiding projects does not change company-wide metrics, press mentions or the owner's career credits.
 2. Blog content is fetched from Sanity on the server. Schemas cover posts, authors, categories, tags, and blockContent. Rich blocks include images, galleries, quotes, statistics, CTAs, and video links. On 2026-12-09, the three dummy articles were backed up and deleted from the production dataset and replaced with What Does a PR Agency Cost in Nigeria? Retainers, Launch Fees, and What Moves the Price at /blog/what-does-a-pr-agency-cost-in-nigeria. Its source is 1. What Does a PR Agency Cost in Nigeria.md, credited to MARKTN (Editorial team), under Public & Media Relations, using the user-supplied pink gift-box image as cover and social-sharing image. The original source file is unchanged; the publication removes the archived Dior example, preserves the Femme Nature example, and normalizes headings. Existing unrelated author/category/tag documents were retained.
 3. sanity/lib/fetch.ts applies a 60-second revalidation interval and the sanity-content tag. The client uses the Sanity CDN. HomeBlog requests the three latest eligible posts and shows a neutral empty state if unavailable. The journal index distinguishes fetch failures from an empty collection. The journal now also publishes Lagos Fashion Week 2026: The PR and Content Checklist for Designers at /blog/lagos-fashion-week-2026-pr-content-checklist-for-designers, sourced from LagosFashionWeek.md. It uses the supplied green event portrait for cover/SEO, MARKTN authorship and Fashion category. The PR-cost article remains unchanged. Task checklists are stored as standard bullet lists supported by the existing schema.
 4. Work and service slugs are generated from static content. Blog slugs are generated from Sanity.
@@ -80,7 +80,7 @@ The content setup is hybrid:
 
 - Complete redesign follows the Knack Marketing Framer reference for cream editorial sections, rounded project cards, receipt-style statistics, sticky coloured service panels, process/engagement cards, dark testimonials, contact form and oversized footer branding.
 - The homepage hero uses components/patternWaves.tsx (OGL/WebGL) as a decorative yellow pond-wave line background over the existing gradient, with pointer interaction disabled and built-in reduced-motion support. The gradient remains visible before canvas initialization.
-- The homepage hero follows the supplied Atlas Studio screenshot: black/burgundy grain background, compact navigation, left introduction and split CTA, right featured-project carousel, and an oversized official MARKTN wordmark. It shows Flawless Finish first and Femme Nature second, using campaign covers and their focal positions. Carousel controls and case-study next-project navigation appear with two public campaigns.
+- The homepage hero follows the supplied Atlas Studio screenshot: black/burgundy grain background, compact navigation, left introduction and split CTA, right featured-project carousel, and an oversized official MARKTN wordmark. Only Femme Nature is public. Carousel controls and next-project navigation are hidden when there is only one public campaign. The brand marquee is not mounted on the homepage; its component and data remain available for restoration.
 - Instrument Sans headlines and Inter body text; burgundy #8D1212, yellow #FFC904, blue #59D5FF, cool white #F5F7FA, black and white. Light surfaces use #E9EDF3 and borders #D8DFE8, synchronized between CSS variables and Tailwind colours. The hero signature uses public/images/hero/BeyoundTheBrief.svg at its native 405:111 aspect ratio; the footer uses public/images/hero/LOGO-WHITE.svg at 399:167, and other shared logos use supplied PNGs without distortion or recolouring. Favicon uses the supplied K/asterisk mark.
 - SiteShell provides public navigation, main, footer, smooth scrolling and RevealProvider. Studio gets a separate main without marketing chrome. CursorAperture remains unused; native cursors are used.
 - Lenis still integrates with the GSAP ticker; reduced-motion users receive native scrolling. RevealProvider uses IntersectionObserver and the Web Animations API, without mutating React-owned class/style attributes. A MutationObserver registers streamed and newly inserted reveal targets; animations and observers are cleaned up on navigation, unmount or a switch to reduced motion. Content remains visible without JavaScript or with reduced motion.
@@ -149,6 +149,11 @@ Production build, ESLint and TypeScript checks passed during the redesign. Autom
 Local reference screenshots and browser verification scripts/results are under ignored tmp/redesign. Temporary Playwright dependencies live under ignored tmp/browser-check; project dependencies were unchanged.
 
 ## Change log
+
+### 2026-12-11 - Hide brand marquee and Flawless Finish
+
+- Removed the LogoMarquee import and render from app/page.tsx while preserving its component and data. lib/content.ts now exports only Femme Nature as a public campaign; Flawless Finish remains archived in allCampaigns with its assets and reference document retained. Shared consumers exclude it from homepage cards, hero, work list, static route generation and sitemap; slug lookup returns null for its URL. Existing one-project guards hide carousel controls and next-project navigation. Updated app/work/layout.tsx description and current context to reflect Femme Nature only.
+- Updated README.md to reflect the hidden project and marquee. Verification: full TypeScript (incremental output disabled), full ESLint, isolated visibility assertions and git diff --check passed. No browser check, production build or deployment was run.
 
 ### 2026-12-10 - Publish Detty December playbook
 

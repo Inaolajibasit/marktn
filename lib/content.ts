@@ -404,9 +404,7 @@ const allCampaigns: Campaign[] = [
 ];
 
 // Keep archived project content available for restoration, but off public routes.
-export const campaigns = allCampaigns.filter((c) =>
-  ["flawless-finish", "femme-nature"].includes(c.slug),
-);
+export const campaigns = allCampaigns.filter((c) => c.slug === "femme-nature");
 export const featuredCampaigns = campaigns;
 
 export function getCampaignBySlug(slug: string) {

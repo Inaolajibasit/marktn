@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Hero } from "@/components/Hero";
-import { LogoMarquee } from "@/components/LogoMarquee";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { ImpactCounter } from "@/components/ImpactCounter";
 import { Services } from "@/components/Services";
@@ -19,7 +18,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <LogoMarquee />
       <FeaturedWork />
       <ImpactCounter />
       <Services />
